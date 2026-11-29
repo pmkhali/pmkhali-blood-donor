@@ -13,7 +13,7 @@ const DONORS_LIST = [
         ward: "৬নং ওয়ার্ড",
         phone: "01930912687",
         lastDonationDate: "10-1-2024",
-        photo: "https://i.ibb.co/W4wDYQ6q/Gemini-Generated-Image-uzpc6wuzpc6wuzpc.jpg",
+        photo: "https://i.ibb.co/PZggzrM9/Gemini-Generated-Image-uzpc6wuzpc6wuzpc.jpg",
         donations: 1,
         donationPhotos: []
     },
@@ -24,7 +24,7 @@ const DONORS_LIST = [
         ward: "১নং ওয়ার্ড",
         phone: "01829533525",
         lastDonationDate: "",
-        photo: "https://i.ibb.co/SXYK8cZ1/sakib-2.jpg",
+        photo: "https://i.ibb.co/S7RSGBC2/sakib-2.jpg",
         donations: 0,
         donationPhotos: []
     },
@@ -35,7 +35,7 @@ const DONORS_LIST = [
         ward: "৬নং ওয়ার্ড",
         phone: "01933690065",
         lastDonationDate: "10-2-2026",
-        photo: "https://i.ibb.co/RpD9vWDB/Gemini-Generated-Image-jmexefjmexefjmex.jpg",
+        photo: "https://i.ibb.co/4nqNzvkL/Gemini-Generated-Image-jmexefjmexefjmex.jpg",
         donations: 1,
         donationPhotos: []
     },
