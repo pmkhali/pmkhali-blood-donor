@@ -264,7 +264,7 @@ const DONORS_LIST = [
     },
     {
         name: "শাহরুখ খান (বাপ্পি)",
-        bloodGroup: "B+",
+        bloodGroup: "O+",
         village: "উত্তর পাতলী",
         ward: "৬নং ওয়ার্ড",
         phone: "01891504842",
