@@ -24,7 +24,7 @@ const DONORS_LIST = [
         ward: "১নং ওয়ার্ড",
         phone: "01829533525",
         lastDonationDate: "",
-        photo: "https://i.ibb.co/S7RSGBC2/sakib-2.jpg",
+        photo: "https://i.ibb.co/g5hNGx4/Gemini-Generated-Image-70uuqt70uuqt70uu-1.jpg",
         donations: 0,
         donationPhotos: []
     },
