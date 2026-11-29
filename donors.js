@@ -239,5 +239,38 @@ const DONORS_LIST = [
         photo: " https://i.ibb.co/ZR4Rckwx/s2.jpg ",
         donations: 1,
         donationPhotos: []
-    }				
+    },
+    {
+        name: "মোঃ ইরফান",
+        bloodGroup: "B+",
+        village: "উত্তর পাতলী",
+        ward: "৬নং ওয়ার্ড",
+        phone: "01991389926",
+        lastDonationDate: "30-08-2026",
+        photo: "https://i.ibb.co/zhtNPWJc/irfan.jpg",
+        donations: 4,
+        donationPhotos: ["https://i.ibb.co/jvjyswz0/3.jpg"]
+    },
+    {
+        name: "মোঃ শহিদুল ইসলাম",
+        bloodGroup: "O+",
+        village: "উত্তর পাতলী",
+        ward: "৬নং ওয়ার্ড",
+        phone: "01806777155",
+        lastDonationDate: "12-08-2023",
+        photo: "https://i.ibb.co/S4DMvV5K/9.jpg",
+        donations: 1,
+        donationPhotos: []
+    },
+    {
+        name: "শাহরুখ খান (বাপ্পি)",
+        bloodGroup: "B+",
+        village: "উত্তর পাতলী",
+        ward: "৬নং ওয়ার্ড",
+        phone: "01891504842",
+        lastDonationDate: "",
+        photo: "https://i.ibb.co/Sw54NfKW/9.jpg",
+        donations: 0,
+        donationPhotos: []
+    }													
 ];
