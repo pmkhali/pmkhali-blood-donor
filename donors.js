@@ -283,5 +283,16 @@ const DONORS_LIST = [
         photo: "https://i.ibb.co.com/JFMrz6SD/Gemini-Generated-Image-pr3mr3pr3mr3pr3m-1.jpg",
         donations: 1,
         donationPhotos: []
+    },
+    {
+        name: "মো: মোস্তাক",
+        bloodGroup: "A+",
+        village: "মধ্যম পাতলী",
+        ward: "৬নং ওয়ার্ড",
+        phone: "01843440056",
+        lastDonationDate: "11-12-2023",
+        photo: "https://i.ibb.co/QFSB3x2z/969.jpg",
+        donations: 1,
+        donationPhotos: []
     }															
 ];
