@@ -735,6 +735,7 @@
 
         .site-footer strong {
             color: #ffffff;
+            user-select: none;
         }
 
         /* Modal Base */
@@ -768,6 +769,10 @@
 
         .gallery-modal-box {
             max-width: 680px;
+        }
+
+        .admin-modal-box {
+            max-width: 720px;
         }
 
         @keyframes popIn {
@@ -862,6 +867,84 @@
             gap: 10px;
             justify-content: flex-end;
             margin-top: 6px;
+        }
+
+        /* Admin Notice Panel Styles */
+        .admin-preview-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            color: #14532d;
+            white-space: pre-line;
+            line-height: 1.5;
+        }
+
+        .admin-donor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .admin-donor-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--slate-200);
+        }
+
+        .admin-donor-row.sent-row {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .admin-donor-info {
+            min-width: 0;
+        }
+
+        .admin-donor-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--slate-900);
+        }
+
+        .admin-donor-sub {
+            font-size: 0.8rem;
+            color: var(--slate-600);
+        }
+
+        .btn-send-notice {
+            padding: 8px 14px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark));
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.18s ease;
+        }
+
+        .btn-send-notice:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-send-notice.is-sent {
+            background: #059669;
         }
 
         /* Toast Notification */
@@ -1104,10 +1187,101 @@
     <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p><strong>পি. এম. খালী ব্লাড ডোনার'স সোসাইটি</strong> — পি.এম.খালী ইউনিয়ন, কক্সবাজার সদর</p>
+            <p><strong id="secretAdminTrigger">পি. এম. খালী ব্লাড ডোনার'স সোসাইটি</strong> — পি.এম.খালী ইউনিয়ন, কক্সবাজার সদর</p>
             <p style="margin-top: 6px; font-size: 0.84rem; color: #94a3b8;">জরুরি প্রয়োজনে রক্তদাতার সাথে সরাসরি কল বা হোয়াটসঅ্যাপে যোগাযোগ করুন। রক্তদানে কোনো আর্থিক লেনদেন নিষিদ্ধ।</p>
         </div>
     </footer>
+
+    <!-- Secret Admin Password Login Modal -->
+    <div id="adminLoginModal" class="modal-backdrop" onclick="if(event.target.id==='adminLoginModal') closeAdminLogin()">
+        <div class="modal-box" style="max-width: 400px;">
+            <div class="modal-head">
+                <h3>🔐 অ্যাডমিন যাচাইকরণ</h3>
+                <button type="button" class="btn-close" onclick="closeAdminLogin()">✕</button>
+            </div>
+            <form class="modal-body" onsubmit="verifyAdminPass(event)">
+                <div class="input-group">
+                    <label for="adminPassInput">অ্যাডমিন পাসওয়ার্ড দিন *</label>
+                    <input type="password" id="adminPassInput" class="form-control" required placeholder="পাসওয়ার্ড লিখুন...">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeAdminLogin()" class="pill-btn pill-all">বাতিল</button>
+                    <button type="submit" class="btn-action btn-call" style="padding: 10px 18px;">প্রবেশ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Secret Admin WhatsApp Notice Panel Modal -->
+    <div id="adminNoticeModal" class="modal-backdrop" onclick="if(event.target.id==='adminNoticeModal') closeAdminPanel()">
+        <div class="modal-box admin-modal-box">
+            <div class="modal-head">
+                <h3>📢 অ্যাডমিন WhatsApp নোটিশ প্যানেল</h3>
+                <button type="button" class="btn-close" onclick="closeAdminPanel()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid-2">
+                    <div class="input-group">
+                        <label for="noticeSubject">নোটিশের ধরন / শিরোনাম *</label>
+                        <input type="text" id="noticeSubject" class="form-control" value="জরুরি সাধারণ সভা (মিটিং)" oninput="renderAdminDonorList()">
+                    </div>
+                    <div class="input-group">
+                        <label for="noticeDateTime">তারিখ ও সময় (ঐচ্ছিক)</label>
+                        <input type="text" id="noticeDateTime" class="form-control" placeholder="যেমন: শুক্রবার বিকাল ৪টা" oninput="renderAdminDonorList()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="noticeBodyText">নোটিশের মূল বার্তা *</label>
+                    <textarea id="noticeBodyText" class="form-control" rows="3" placeholder="যেমন: আগামী শুক্রবার বিকাল ৪টায় পি.এম.খালী বাজারে সংগঠনের জরুরি সভা অনুষ্ঠিত হবে। সকল সদস্যকে যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।" oninput="renderAdminDonorList()"></textarea>
+                </div>
+
+                <div>
+                    <span class="pills-label">মেসেজ প্রিভিউ (যেভাবে ডোনারের WhatsApp-এ যাবে):</span>
+                    <div id="noticePreviewBox" class="admin-preview-box"></div>
+                </div>
+
+                <div class="modal-grid-2">
+                    <div class="input-group">
+                        <label for="adminFilterGroup">রক্তের গ্রুপ অনুযায়ী ফিল্টার</label>
+                        <select id="adminFilterGroup" class="form-control" onchange="renderAdminDonorList()">
+                            <option value="ALL">সকল গ্রুপ (সব ডোনার)</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="adminFilterWard">ওয়ার্ড অনুযায়ী ফিল্টার</label>
+                        <select id="adminFilterWard" class="form-control" onchange="renderAdminDonorList()">
+                            <option value="ALL">সকল ওয়ার্ড</option>
+                            <option value="1">১নং ওয়ার্ড</option>
+                            <option value="2">২নং ওয়ার্ড</option>
+                            <option value="3">৩নং ওয়ার্ড</option>
+                            <option value="4">৪নং ওয়ার্ড</option>
+                            <option value="5">৫নং ওয়ার্ড</option>
+                            <option value="6">৬নং ওয়ার্ড</option>
+                            <option value="7">৭নং ওয়ার্ড</option>
+                            <option value="8">৮নং ওয়ার্ড</option>
+                            <option value="9">৯নং ওয়ার্ড</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                    <strong id="adminTargetCount" style="font-size: 0.92rem; color: var(--slate-800);">তালিকাভুক্ত সদস্য: ০ জন</strong>
+                    <button type="button" onclick="resetSentTracker()" class="pill-btn pill-all" style="padding: 4px 10px; font-size: 0.78rem;">স্ট্যাটাস রিসেট</button>
+                </div>
+
+                <div id="adminDonorList" class="admin-donor-list"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Donation Photos Gallery Modal -->
     <div id="galleryModal" class="modal-backdrop" onclick="backdropCloseGallery(event)">
@@ -1214,9 +1388,11 @@
 
     <!-- JavaScript Application Logic -->
     <script>
+        const ADMIN_SECRET_PASS = "pmkhali2027";
         let allDonors = [...DONORS_LIST];
         let selectedBloodGroup = "ALL";
         let uploadedPhotoDataUrl = "";
+        let sentNoticePhones = new Set();
 
         function normalizeImageUrl(rawUrl) {
             const url = (rawUrl || '').trim();
@@ -1448,6 +1624,134 @@
             }).join('');
         }
 
+        // Secret Admin Panel Logic (5 clicks on Footer Title or ?admin=1)
+        let footerTapCount = 0;
+        let footerTapTimer = null;
+
+        document.getElementById('secretAdminTrigger').addEventListener('click', function() {
+            footerTapCount++;
+            clearTimeout(footerTapTimer);
+            footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 2000);
+            if (footerTapCount >= 5) {
+                footerTapCount = 0;
+                openAdminLogin();
+            }
+        });
+
+        function openAdminLogin() {
+            if (sessionStorage.getItem('pmkbds_admin_auth') === '1') {
+                openAdminPanel();
+                return;
+            }
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminLoginModal').classList.add('open');
+            setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('open');
+        }
+
+        function verifyAdminPass(e) {
+            e.preventDefault();
+            const entered = document.getElementById('adminPassInput').value.trim();
+            if (entered === ADMIN_SECRET_PASS) {
+                sessionStorage.setItem('pmkbds_admin_auth', '1');
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                showToast("❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।");
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminNoticeModal').classList.add('open');
+            renderAdminDonorList();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminNoticeModal').classList.remove('open');
+        }
+
+        function buildNoticeMessage(donorName) {
+            const subject = (document.getElementById('noticeSubject').value || '').trim() || "অফিশিয়াল নোটিশ";
+            const dateTime = (document.getElementById('noticeDateTime').value || '').trim();
+            const body = (document.getElementById('noticeBodyText').value || '').trim() || "(এখানে আপনার নোটিশের বিস্তারিত বার্তা যুক্ত হবে)";
+            const siteUrl = window.location.origin + window.location.pathname;
+
+            let msg = `📢 *পি. এম. খালী ব্লাড ডোনার'স সোসাইটি*\n`;
+            msg += `📌 *বিষয়:* ${subject}\n`;
+            if (dateTime) {
+                msg += `🗓️ *সময়:* ${dateTime}\n`;
+            }
+            msg += `\nআসসালামু আলাইকুম *${donorName}*,\n${body}\n\n`;
+            msg += `🌐 *ওয়েবসাইট:* ${siteUrl}`;
+            return msg;
+        }
+
+        function renderAdminDonorList() {
+            const groupFilter = document.getElementById('adminFilterGroup').value;
+            const wardFilter = document.getElementById('adminFilterWard').value;
+
+            document.getElementById('noticePreviewBox').textContent = buildNoticeMessage("[ডোনারের নাম]");
+
+            const targets = allDonors.filter(d => {
+                const phone = cleanPhone(d.phone);
+                if (!phone) return false;
+                const matchGroup = (groupFilter === "ALL") || (d.bloodGroup === groupFilter);
+                const matchWard = (wardFilter === "ALL") || (getWardNumber(d.ward) === wardFilter);
+                return matchGroup && matchWard;
+            });
+
+            document.getElementById('adminTargetCount').textContent = `তালিকাভুক্ত সদস্য: ${toBn(targets.length)} জন (পাঠানো হয়েছে: ${toBn(sentNoticePhones.size)} জন)`;
+
+            const listEl = document.getElementById('adminDonorList');
+            if (targets.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:16px; color:var(--slate-500);">নির্বাচিত ফিল্টারে কোনো সদস্য পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            listEl.innerHTML = targets.map(d => {
+                const phoneClean = cleanPhone(d.phone);
+                const isSent = sentNoticePhones.has(phoneClean);
+                const safeName = d.name.replace(/'/g, "\\'");
+                return `
+                    <div class="admin-donor-row ${isSent ? 'sent-row' : ''}">
+                        <div class="admin-donor-info">
+                            <div class="admin-donor-title">${d.name} <span style="color:var(--crimson-600);">(${d.bloodGroup})</span></div>
+                            <div class="admin-donor-sub">${d.village}, ${d.ward} • ${phoneClean}</div>
+                        </div>
+                        <button type="button" onclick="sendSingleNotice('${safeName}', '${phoneClean}')" class="btn-send-notice ${isSent ? 'is-sent' : ''}">
+                            <span>${isSent ? '✅' : '💬'}</span>
+                            <span>${isSent ? 'পাঠানো হয়েছে' : 'WhatsApp-এ পাঠান'}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendSingleNotice(donorName, phoneClean) {
+            const bodyText = (document.getElementById('noticeBodyText').value || '').trim();
+            if (!bodyText) {
+                showToast("⚠️ অনুগ্রহ করে আগে নোটিশের মূল বার্তাটি লিখুন!");
+                document.getElementById('noticeBodyText').focus();
+                return;
+            }
+            const digits = phoneClean.replace(/\D/g, '');
+            const waNum = digits.startsWith('88') ? digits : `88${digits}`;
+            const fullMsg = buildNoticeMessage(donorName);
+
+            sentNoticePhones.add(phoneClean);
+            renderAdminDonorList();
+            window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(fullMsg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function resetSentTracker() {
+            sentNoticePhones.clear();
+            renderAdminDonorList();
+            showToast("পাঠানোর স্ট্যাটাস রিসেট করা হয়েছে।");
+        }
+
         // Gallery Modal Functions
         function openGalleryModal(donorIdx) {
             const donor = allDonors[donorIdx];
@@ -1614,6 +1918,10 @@
         // পেজ ওপেন হওয়ার সাথে সাথেই দ্রুত ছবি প্রি-লোড ও ডোনার তালিকা দেখাবে
         preloadTopDonorPhotos();
         applyFilters();
+
+        if (new URLSearchParams(window.location.search).get('admin') === '1') {
+            openAdminLogin();
+        }
     </script>
 </body>
 </html>
