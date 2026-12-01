@@ -6,7 +6,8 @@
     <title>পি. এম. খালী ব্লাড ডোনার'স সোসাইটি | মানবতার সেবায় রক্তদান</title>
     <link rel="icon" type="image/jpeg" href="https://i.ibb.co/VYrzRTTb/9.jpg">
     
-    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+    <!-- Preconnect for Faster Image & Font Loading -->
+    <link rel="preconnect" href="https://i.ibb.co" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,7 +515,7 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            background: var(--white);
+            background: #ffe4e6;
             display: block;
         }
 
@@ -967,7 +968,7 @@
             <div class="header-top">
                 <div class="brand-box">
                     <div class="site-logo-wrap">
-                        <img src="https://i.ibb.co/nsHqbHGF/929312056-1334492165426649-5771909076187901170-n.jpg" alt="পি. এম. খালী ব্লাড ডোনার'স সোসাইটি লোগো" class="site-logo-img">
+                        <img src="https://i.ibb.co/VYrzRTTb/9.jpg" alt="পি. এম. খালী ব্লাড ডোনার'স সোসাইটি লোগো" class="site-logo-img" decoding="async">
                     </div>
                     <div class="brand-title">
                         <h1>পি. এম. খালী ব্লাড ডোনার'স সোসাইটি</h1>
@@ -1217,6 +1218,22 @@
         let selectedBloodGroup = "ALL";
         let uploadedPhotoDataUrl = "";
 
+        function normalizeImageUrl(rawUrl) {
+            const url = (rawUrl || '').trim();
+            if (!url) return "";
+            return url.replace('://i.ibb.co.com/', '://i.ibb.co/');
+        }
+
+        function preloadTopDonorPhotos() {
+            allDonors.slice(0, 6).forEach(d => {
+                const url = normalizeImageUrl(d.photo);
+                if (url && url.startsWith('http')) {
+                    const img = new Image();
+                    img.src = url;
+                }
+            });
+        }
+
         function toBn(num) {
             const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
             return String(num).replace(/\d/g, d => bn[d]);
@@ -1339,12 +1356,13 @@
             }
 
             emptyBox.style.display = 'none';
-            grid.innerHTML = list.map((d) => {
+            grid.innerHTML = list.map((d, idx) => {
                 const status = getEligibility(d.lastDonationDate);
                 const formattedDate = formatDateBn(d.lastDonationDate);
                 const letter = getFirstLetter(d.name);
-                const photoUrl = (d.photo || '').trim();
+                const photoUrl = normalizeImageUrl(d.photo);
                 const hasPhoto = photoUrl && (photoUrl.startsWith('http') || photoUrl.startsWith('data:image'));
+                const loadAttr = idx < 6 ? 'fetchpriority="high"' : 'loading="lazy"';
 
                 const count = Math.max(0, parseInt(d.donations, 10) || 0);
                 const starsHtml = count > 0
@@ -1352,7 +1370,7 @@
                     : '';
 
                 const validDonationPhotos = Array.isArray(d.donationPhotos)
-                    ? d.donationPhotos.map(p => (p || '').trim()).filter(p => p.length > 0)
+                    ? d.donationPhotos.map(p => normalizeImageUrl(p)).filter(p => p.length > 0)
                     : [];
                 const donorIndex = allDonors.indexOf(d);
                 const galleryBtnHtml = validDonationPhotos.length > 0
@@ -1375,7 +1393,7 @@
                                     <div class="avatar-column">
                                         <div class="avatar-wrap">
                                             ${hasPhoto ? `
-                                                <img src="${photoUrl}" alt="${d.name}" class="donor-photo"
+                                                <img src="${photoUrl}" alt="${d.name}" class="donor-photo" ${loadAttr} decoding="async"
                                                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                                 <div class="avatar-fallback" style="display:none;">${letter}</div>
                                             ` : `
@@ -1435,14 +1453,14 @@
             const donor = allDonors[donorIdx];
             if (!donor || !Array.isArray(donor.donationPhotos)) return;
 
-            const photos = donor.donationPhotos.map(p => (p || '').trim()).filter(p => p.length > 0);
+            const photos = donor.donationPhotos.map(p => normalizeImageUrl(p)).filter(p => p.length > 0);
             document.getElementById('galleryModalTitle').textContent = `📸 ${donor.name} — রক্তদানের ছবি (${toBn(photos.length)}টি)`;
 
             const grid = document.getElementById('galleryGrid');
             grid.innerHTML = photos.map((url, idx) => `
                 <div class="gallery-item">
                     <a href="${url}" target="_blank" rel="noopener noreferrer" title="বড় করে দেখতে ক্লিক করুন">
-                        <img src="${url}" alt="${donor.name} - রক্তদান ${toBn(idx + 1)}">
+                        <img src="${url}" alt="${donor.name} - রক্তদান ${toBn(idx + 1)}" loading="lazy" decoding="async">
                     </a>
                     <div class="gallery-caption">🩸 রক্তদানের মুহূর্ত #${toBn(idx + 1)}</div>
                 </div>
@@ -1593,11 +1611,9 @@
             setTimeout(() => box.classList.remove('show'), 4000);
         }
 
-        // পেজ ওপেন হওয়ার সাথে সাথেই ডোনার তালিকা দেখাবে
-        window.onload = function() {
-            applyFilters();
-        };
+        // পেজ ওপেন হওয়ার সাথে সাথেই দ্রুত ছবি প্রি-লোড ও ডোনার তালিকা দেখাবে
+        preloadTopDonorPhotos();
+        applyFilters();
     </script>
 </body>
 </html>
-
